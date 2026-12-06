@@ -1,9 +1,9 @@
 //================
 // Uppgift 4 - Variabler
 //================
-const checkboxDivstyle = document.getElementById("divstyle");
+const checkboxDivstyle = document.getElementById("divStyle");
 const textfield = document.getElementsByClassName("textfield");
-const actionButton = document.getElementById("actionButton");
+const mainButton = document.getElementById("mainButton");
 const outputDiv = document.getElementById("outputDiv");
 
 
@@ -17,11 +17,11 @@ function handletextinput(e) {
     console.log("event target:", e.target);
         
         
-        const fieldName = e.target.name;
-        console.log("Name-attribut:", fieldName);
+        const fieldID = e.target.id;
+        console.log("ID-attribut:", fieldID);
         
         
-        if (fieldName === "content") {
+        if (fieldID === "content") {
             outputDiv.innerHTML = e.target.value;
         }
 
@@ -60,13 +60,8 @@ function handletextinput(e) {
 
     // knappen - återställer rutan (inte remove)
 
-    actionButton.addEventListener("click", function () {
-
-    
-        outputDiv.innerHTML = "div som egentligen är tom";
-
-        outputDiv.style.backgroundColor = "green";
-
+    mainButton.addEventListener("click", function () {
+        outputDiv.remove();
 
     });
 
